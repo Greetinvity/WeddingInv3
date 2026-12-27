@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Walimatul 'Urs Fauzan &amp; Aisyah</title>
+
+    <meta name="description" content="Undangan pernikahan digital Islami 3D (Walimatul 'Urs) bernuansa kalem, syar'i, dan elegan.">
+    <meta property="og:title" content="Walimatul 'Urs Fauzan & Aisyah">
+    <meta property="og:description" content="Assalamu'alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda pada hari pernikahan kami.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#F6F2EA">
+
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body class="is-locked">
+
+    <!-- ========================================================
+         FIXED 3D ANIMATED ISLAMIC COUPLE IN ROMANTIC GARDEN
+         ======================================================== -->
+    <canvas id="islamic-3d-canvas"></canvas>
+    <div class="courtyard-veil"></div>
+
+    <!-- ========================================================
+         OPENING COVER SCREEN
+         ======================================================== -->
+    <section id="cover-overlay" class="cover-overlay" aria-label="Sampul Undangan">
+        <div class="cover-top">
+            <div class="arabic-text arabic-bismillah">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+            <span class="eyebrow-label">Walimatul 'Urs</span>
+            <h1 class="cover-title js-couple-title">Fauzan &amp; Aisyah</h1>
+            <p class="cover-date js-date-masehi">Ahad, 21 Februari 2027</p>
+            <p class="cover-hijri js-date-hijri">14 Ramadhan 1448 H</p>
+        </div>
+
+        <div class="cover-guest-box">
+            <div class="cover-guest-label">Kepada Yth.</div>
+            <div id="guest-name-display" class="cover-guest-name">Bapak / Ibu / Saudara/i</div>
+            <p class="cover-guest-note">Mohon maaf apabila terdapat kekeliruan dalam penulisan nama atau gelar.</p>
+            <button id="btn-open-invitation" class="btn-emerald" type="button">
+                <span>Buka Undangan</span>
+            </button>
+        </div>
+
+        <div class="cover-hint">
+            Geser layar perlahan untuk mengelilingi taman &amp; mempelai 3D
+        </div>
+    </section>
+
+    <!-- ========================================================
+         FLOATING AUDIO CONTROL & BOTTOM NAVIGATION DOCK
+         ======================================================== -->
+    <button id="audio-toggle-btn" class="audio-toggle-btn" type="button" aria-label="Putar/matikan suara latar">
+        <span class="audio-bars"><span></span><span></span><span></span></span>
+        <span class="audio-label">Sound Off</span>
+    </button>
+
+    <nav id="floating-dock" class="floating-dock" aria-label="Navigasi Undangan">
+        <a href="#mempelai">Mempelai</a>
+        <a href="#acara">Acara</a>
+        <a href="#kisah">Kisah</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="#hadiah">Hadiah</a>
+    </nav>
+
+    <!-- ========================================================
+         MAIN CONTENT
+         ======================================================== -->
+    <main class="main-content">
+
+        <!-- HERO -->
+        <header id="hero" class="hero-section">
+            <div class="hero-card reveal is-inview">
+                <span class="eyebrow-label">The Wedding of</span>
+                <h2 class="hero-names">
+                    <span class="js-groom-nick">Fauzan</span>
+                    <span class="hero-amp">&amp;</span>
+                    <span class="js-bride-nick">Aisyah</span>
+                </h2>
+                <div class="hero-date-stack">
+                    <div class="hero-masehi"><span class="js-date-masehi">Ahad, 21 Februari 2027</span> · <span class="js-city">Yogyakarta</span></div>
+                    <div class="hero-hijri js-date-hijri">14 Ramadhan 1448 H</div>
+                </div>
+                <a id="btn-save-calendar" class="btn-outline-gold" href="#" target="_blank" rel="noopener">
+                    Simpan ke Kalender
+                </a>
+                <div class="hero-drag-note">↔ Geser latar untuk memutar 3D</div>
+            </div>
+        </header>
+
+        <!-- SALAM & AYAT AL-QUR'AN -->
+        <section id="ayat" class="section-block">
+            <div class="container">
+                <div class="glass-card is-framed verse-card reveal">
+                    <div class="arabic-text arabic-bismillah" style="margin-bottom: 10px;">السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللهِ وَبَرَكَاتُهُ</div>
+                    <p class="section-subtitle" style="margin-bottom: 22px;">
+                        Assalamu'alaikum Warahmatullahi Wabarakatuh. Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri akad nikah serta walimatul 'urs putra-putri kami.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                    <div id="ayat-arabic" class="arabic-text arabic-verse"></div>
+                    <p id="ayat-translation" class="verse-translation"></p>
+                    <div id="ayat-source" class="verse-source"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MEMPELAI -->
+        <section id="mempelai" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Al-'Aris &amp; Al-'Arus</span>
+                    <h2 class="section-heading">Pasangan Mempelai</h2>
+                    <p class="section-subtitle">
+                        Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                </div>
+
+                <div class="couple-grid">
+                    <article id="groom-card" class="glass-card is-framed person-card reveal"></article>
+                    <div class="couple-divider-amp reveal">&amp;</div>
+                    <article id="bride-card" class="glass-card is-framed person-card reveal"></article>
+                </div>
+            </div>
+        </section>
+
+        <!-- DOA NABI UNTUK PENGANTIN -->
+        <section class="section-block" style="padding-top: 10px;">
+            <div class="container">
+                <div class="glass-card prayer-emerald-card reveal">
+                    <span class="eyebrow-label" style="color: var(--gold-antique);">Doa untuk Kedua Mempelai</span>
+                    <div id="prayer-arabic" class="arabic-text arabic-verse" style="margin-top: 12px;"></div>
+                    <p id="prayer-translation" class="verse-translation"></p>
+                    <div id="prayer-source" class="verse-source"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- COUNTDOWN, ACARA & ADAB WALIMAH -->
+        <section id="acara" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">InsyaAllah Dilaksanakan</span>
+                    <h2 class="section-heading">Rangkaian Acara</h2>
+                    <p class="section-subtitle">
+                        Kehadiran dan untaian doa restu Bapak/Ibu/Saudara/i merupakan kebahagiaan bagi kami.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                </div>
+
+                <div class="countdown-strip reveal" aria-label="Hitung mundur hari pernikahan">
+                    <div class="countdown-box">
+                        <div id="cd-days" class="countdown-num">00</div>
+                        <div class="countdown-label">Hari</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-hours" class="countdown-num">00</div>
+                        <div class="countdown-label">Jam</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-minutes" class="countdown-num">00</div>
+                        <div class="countdown-label">Menit</div>
+                    </div>
+                    <div class="countdown-box">
+                        <div id="cd-seconds" class="countdown-num">00</div>
+                        <div class="countdown-label">Detik</div>
+                    </div>
+                </div>
+
+                <div id="events-grid" class="events-grid"></div>
+
+                <div class="info-pair-grid">
+                    <div class="glass-card reveal" style="text-align: center;">
+                        <span class="eyebrow-label">Adab Hadir Walimah</span>
+                        <h3 class="event-title" style="font-size: 1.6rem; margin: 8px 0 4px;">Anjuran Kebaikan</h3>
+                        <ul id="etiquette-list" class="etiquette-list"></ul>
+                    </div>
+
+                    <div class="glass-card reveal" style="text-align: center; display: flex; flex-direction: column; justify-content: center;">
+                        <span class="eyebrow-label">Dress Code</span>
+                        <h3 id="dresscode-title" class="event-title" style="font-size: 1.6rem; margin: 8px 0 8px;">Nuansa Bersahaja &amp; Syar'i</h3>
+                        <p id="dresscode-subtitle" class="section-subtitle" style="font-size: 0.86rem;"></p>
+                        <div id="dresscode-swatches" class="swatch-row"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KISAH (TA'ARUF -> KHITBAH -> AKAD) -->
+        <section id="kisah" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Perjalanan Menuju Halal</span>
+                    <h2 class="section-heading">Kisah Singkat Kami</h2>
+                    <p class="section-subtitle">
+                        Langkah demi langkah yang Allah mudahkan menuju ikatan suci pernikahan.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                </div>
+
+                <div id="story-timeline" class="story-timeline"></div>
+            </div>
+        </section>
+
+        <!-- RSVP & DOA RESTU -->
+        <section id="rsvp" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Konfirmasi &amp; Doa</span>
+                    <h2 class="section-heading">RSVP &amp; Untaian Doa</h2>
+                    <p class="section-subtitle">
+                        Mohon konfirmasi kehadiran Anda serta titipkan doa terbaik bagi rumah tangga baru kami.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                </div>
+
+                <div class="rsvp-layout">
+                    <form id="rsvp-form" class="glass-card reveal">
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+                            <input id="rsvp-name" class="form-input" type="text" placeholder="Tuliskan nama Anda" required>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-attendance">Konfirmasi Kehadiran</label>
+                            <select id="rsvp-attendance" class="form-select">
+                                <option value="Hadir">InsyaAllah Hadir</option>
+                                <option value="Masih Ragu">Masih Menyesuaikan</option>
+                                <option value="Belum Dapat Hadir">Belum Dapat Hadir</option>
+                            </select>
+                        </div>
+
+                        <div class="form-field">
+                            <label class="form-label" for="rsvp-message">Doa &amp; Ucapan</label>
+                            <textarea id="rsvp-message" class="form-textarea" placeholder="Barakallahu fiikum, tuliskan doa terbaik Anda..." required></textarea>
+                        </div>
+
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                            <button class="btn-emerald" type="submit" style="flex: 1;">Kirim Doa</button>
+                            <button id="btn-rsvp-wa" class="btn-outline-gold" type="button">Via WhatsApp</button>
+                        </div>
+                    </form>
+
+                    <div id="wishes-wall" class="wishes-wall reveal" aria-live="polite"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TANDA KASIH -->
+        <section id="hadiah" class="section-block">
+            <div class="container">
+                <div class="section-header reveal">
+                    <span class="eyebrow-label">Tanda Kasih</span>
+                    <h2 class="section-heading">Hadiah Pernikahan</h2>
+                    <p class="section-subtitle">
+                        Doa restu Anda adalah hadiah terindah bagi kami. Namun jika berkehendak menyampaikan tanda kasih, dapat melalui rekening berikut.
+                    </p>
+                    <div class="islamic-divider"><span class="islamic-star-glyph">۞</span></div>
+                </div>
+
+                <div id="gift-accounts-grid" class="gift-grid"></div>
+                <div id="gift-shipping-card" class="glass-card gift-shipping-card reveal"></div>
+            </div>
+        </section>
+
+        <!-- PENUTUP -->
+        <section class="section-block" style="padding-bottom: 40px;">
+            <div class="container">
+                <div class="closing-section reveal">
+                    <div class="arabic-text" style="font-size: 1.5rem; margin-bottom: 10px;">جَزَاكُمُ اللّٰهُ خَيْرًا كَثِيْرًا</div>
+                    <p class="section-subtitle">
+                        Atas kehadiran dan doa restu Bapak/Ibu/Saudara/i, kami ucapkan terima kasih. Wassalamu'alaikum Warahmatullahi Wabarakatuh.
+                    </p>
+                    <div class="closing-monogram js-monogram">F &amp; A</div>
+                    <h2 class="section-heading js-couple-title" style="margin-top: 2px;">Fauzan &amp; Aisyah</h2>
+                    <div class="eyebrow-label js-hashtag" style="margin-top: 8px;">#FauzanAisyahMenujuHalal</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        Walimatul 'Urs · <span class="js-couple-title">Fauzan &amp; Aisyah</span>
+    </footer>
+
+    <div id="toast-msg" class="toast-msg" role="status"></div>
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/islamic-3d.js"></script>
+    <script src="js/sound.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
